@@ -1,6 +1,7 @@
 // node tests/leads.test.mjs : stores first, notifies after, never fails the visitor on notify errors.
 import assert from "node:assert/strict";
-import { onRequestPost, spamReasons } from "../functions/api/leads.js";
+import { readFileSync } from "node:fs";
+import { onRequestPost, spamReasons, leadFieldErrors } from "../functions/api/leads.js";
 
 function form(fields) {
   const fd = new FormData();
@@ -106,4 +107,105 @@ console.log("leads: all tests passed");
   assert.deepEqual(spamReasons({ name: "Robert Lot", notes: "Hi, I wanted to know your price." }), []);
   assert.deepEqual(spamReasons({ name: "Dana", notes: "Hi, I wanted to know your price for a 3-company snapshot." }), []);
   console.log("ok price_template soft signal");
+}
+
+// Name and email are required. Whitespace-only and surrounding spaces are rejected.
+// The same messages are shown inline on the contact form.
+{
+  const rejected = [
+    [{ email: "pat@example.com", interest: "interim" }, "name", "Enter your name."],
+    [{ name: "   ", email: "pat@example.com", interest: "interim" }, "name", "Enter your name."],
+    [{ name: " Pat", email: "pat@example.com", interest: "interim" }, "name", "Enter your name."],
+    [{ name: "Pat ", email: "pat@example.com", interest: "interim" }, "name", "Enter your name."],
+    [{ name: "12345", email: "pat@example.com", interest: "interim" }, "name", "Enter your name using letters."],
+    [{ name: "A".repeat(121), email: "pat@example.com", interest: "interim" }, "name", "Enter your name using letters."],
+    [{ name: "Pat", email: "", interest: "interim" }, "email", "Enter your email."],
+    [{ name: "Pat", email: "   ", interest: "interim" }, "email", "Enter your email."],
+    [{ name: "Pat", email: " pat@example.com", interest: "interim" }, "email", "Enter a valid email address."],
+    [{ name: "Pat", email: "pat@example.com ", interest: "interim" }, "email", "Enter a valid email address."],
+    [{ name: "Pat", email: "not-an-email", interest: "interim" }, "email", "Enter a valid email address."],
+    [{ name: "Pat", email: "pat@example", interest: "interim" }, "email", "Enter a valid email address."],
+    [{ name: "Pat", email: "a@b.c".padEnd(121, "o"), interest: "interim" }, "email", "Enter a valid email address."],
+    [{ name: "Pat", email: "pat@example.com", interest: "" }, "interest", "Select an interest."],
+    [{ name: "Pat", email: "pat@example.com", interest: " internship" }, "interest", "Select an interest."],
+    [{ name: "Pat", email: "pat@example.com" }, "interest", "Select an interest."],
+  ];
+  for (const [fields, key, message] of rejected) {
+    assert.equal(leadFieldErrors(fields)[key], message, JSON.stringify(fields));
+    const LEADS = kv();
+    const r = await onRequestPost({ request: form(fields), env: { LEADS } });
+    assert.equal(r.status, 400, JSON.stringify(fields));
+    const body = await r.json();
+    assert.equal(body.ok, false);
+    assert.equal(body.fields[key], message, JSON.stringify(fields));
+    assert.equal(LEADS.m.size, 0);
+    assert.equal(body.error, body.fields.name || body.fields.email || body.fields.interest);
+  }
+
+  const empty = await onRequestPost({ request: form({}), env: { LEADS: kv() } });
+  assert.equal(empty.status, 400);
+  const emptyBody = await empty.json();
+  assert.deepEqual(Object.keys(emptyBody.fields).sort(), ["email", "interest", "name"]);
+
+  const LEADS = kv();
+  const r = await onRequestPost({
+    request: form({ name: "María José O'Brien-Smith", email: "Maria@Example.com", interest: "founder-advisory", notes: "  hello  " }),
+    env: { LEADS },
+  });
+  assert.equal(r.status, 303);
+  const stored = JSON.parse([...LEADS.m.values()].find((v) => v.includes("María")));
+  assert.equal(stored.name, "María José O'Brien-Smith");
+  assert.equal(stored.email, "maria@example.com");
+  assert.equal(stored.notes, "hello");
+
+  const jsonLeads = kv();
+  const jr = await onRequestPost({
+    request: new Request("https://kunjarbhaduri.com/api/leads", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ name: "  Pat", email: "pat@example.com", interest: "interim" }),
+    }),
+    env: { LEADS: jsonLeads },
+  });
+  assert.equal(jr.status, 400);
+  assert.equal((await jr.json()).fields.name, "Enter your name.");
+  assert.equal(jsonLeads.m.size, 0);
+
+  const namePat = new RegExp(String.raw`^(?:(?!\s)(?!.*\s$).*\p{L}.*)$`, "v");
+  const emailPat = new RegExp(String.raw`^(?:[^\s@]+@[^\s@]+\.[^\s@]+)$`, "v");
+  assert.equal(namePat.test("Pat Jones"), true);
+  assert.equal(namePat.test("José"), true);
+  assert.equal(namePat.test("Mary-Jane"), true);
+  assert.equal(namePat.test("A"), true);
+  assert.equal(namePat.test(" Pat"), false);
+  assert.equal(namePat.test("Pat "), false);
+  assert.equal(namePat.test("   "), false);
+  assert.equal(namePat.test("123"), false);
+  assert.equal(emailPat.test("pat@example.com"), true);
+  assert.equal(emailPat.test("Pat@Example.com"), true);
+  assert.equal(emailPat.test(" pat@example.com"), false);
+  assert.equal(emailPat.test("pat@example.com "), false);
+  assert.equal(emailPat.test("not-an-email"), false);
+  assert.equal(emailPat.test("pat@example"), false);
+
+  const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const wwm = readFileSync(new URL("../work-with-me/index.html", import.meta.url), "utf8");
+  assert.equal((home.match(/<form\b/g) || []).length, 1);
+  assert.equal((wwm.match(/<form\b/g) || []).length, 0);
+  const nameTag = home.match(/<input id="name"[^>]*>/)[0];
+  const emailTag = home.match(/<input id="email"[^>]*>/)[0];
+  assert.match(nameTag, /\srequired(?:\s|>)/);
+  assert.match(nameTag, /type="text"/);
+  assert.ok(nameTag.includes('pattern="(?!\\s)(?!.*\\s$).*\\p{L}.*"'), nameTag);
+  assert.match(emailTag, /\srequired(?:\s|>)/);
+  assert.match(emailTag, /type="email"/);
+  assert.ok(emailTag.includes('pattern="[^\\s@]+@[^\\s@]+\\.[^\\s@]+"'), emailTag);
+  assert.match(home, /id="name-error"/);
+  assert.match(home, /id="email-error"/);
+  assert.match(home, /Enter your name\./);
+  assert.match(home, /Enter your name using letters\./);
+  assert.match(home, /Enter your email\./);
+  assert.match(home, /Enter a valid email address\./);
+  assert.doesNotMatch(home, /name="(?:phone|company)"/);
+  console.log("ok required name and email");
 }

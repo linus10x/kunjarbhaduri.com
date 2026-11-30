@@ -92,6 +92,15 @@ footer{padding-block:24px 40px;color:var(--muted);font-size:13px}
 .lead-form input,.lead-form select,.lead-form textarea{width:100%;max-width:28rem;padding:10px 12px;margin:0 0 14px;border:1px solid var(--rule);border-radius:4px;font:inherit;background:var(--panel);color:var(--ink)}
 .lead-form button{font:inherit;cursor:pointer;border:0}
 .lead-form .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.lead-form .field-error{max-width:28rem;margin:-8px 0 14px;font-size:13px;line-height:1.4;color:#8E1B1B}
+.lead-form input[aria-invalid="true"],.lead-form select[aria-invalid="true"],.lead-form textarea[aria-invalid="true"]{border-color:#8E1B1B}
+.lead-form input[aria-invalid="true"]:focus-visible,.lead-form select[aria-invalid="true"]:focus-visible,.lead-form textarea[aria-invalid="true"]:focus-visible{outline:2px solid #8E1B1B;outline-offset:2px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lead-form .field-error{color:#F3B4B4}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lead-form input[aria-invalid="true"],:root:not([data-theme="light"]) .lead-form select[aria-invalid="true"],:root:not([data-theme="light"]) .lead-form textarea[aria-invalid="true"]{border-color:#F3B4B4}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lead-form input[aria-invalid="true"]:focus-visible,:root:not([data-theme="light"]) .lead-form select[aria-invalid="true"]:focus-visible,:root:not([data-theme="light"]) .lead-form textarea[aria-invalid="true"]:focus-visible{outline-color:#F3B4B4}}
+:root[data-theme="dark"] .lead-form .field-error{color:#F3B4B4}
+:root[data-theme="dark"] .lead-form input[aria-invalid="true"],:root[data-theme="dark"] .lead-form select[aria-invalid="true"],:root[data-theme="dark"] .lead-form textarea[aria-invalid="true"]{border-color:#F3B4B4}
+:root[data-theme="dark"] .lead-form input[aria-invalid="true"]:focus-visible,:root[data-theme="dark"] .lead-form select[aria-invalid="true"]:focus-visible,:root[data-theme="dark"] .lead-form textarea[aria-invalid="true"]:focus-visible{outline-color:#F3B4B4}
 .mast .proof-strip{border-top-color:rgba(244,242,236,.15)}
 </style>
 <script>
@@ -270,11 +279,13 @@ document.addEventListener("submit",function(e){var f=e.target;if(f&&f.classList&
       <input type="hidden" name="ts" id="lead-ts" value="">
       <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
       <label for="name">Name</label>
-      <input id="name" name="name" type="text" maxlength="120" autocomplete="name">
+      <input id="name" name="name" type="text" required maxlength="120" autocomplete="name" pattern="(?!\s)(?!.*\s$).*\p{L}.*" aria-describedby="name-error" aria-invalid="false">
+      <p id="name-error" class="field-error" role="alert" hidden></p>
       <label for="email">Email</label>
-      <input id="email" name="email" type="email" required maxlength="120" autocomplete="email">
+      <input id="email" name="email" type="email" required maxlength="120" autocomplete="email" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" aria-describedby="email-error" aria-invalid="false">
+      <p id="email-error" class="field-error" role="alert" hidden></p>
       <label for="interest">Interest</label>
-      <select id="interest" name="interest" required>
+      <select id="interest" name="interest" required aria-describedby="interest-error" aria-invalid="false">
         <option value="" disabled selected>Select</option>
         <option value="pe-tech-health">PE sponsor / Tech Health snapshot</option>
         <option value="expert-call">Expert call or consulting project</option>
@@ -286,6 +297,7 @@ document.addEventListener("submit",function(e){var f=e.target;if(f&&f.classList&
         <option value="autonomy-ladder">Autonomy Ladder</option>
         <option value="unsure">Not sure yet</option>
       </select>
+      <p id="interest-error" class="field-error" role="alert" hidden></p>
       <label for="notes">Notes (optional)</label>
       <textarea id="notes" name="notes" rows="3" maxlength="1000"></textarea>
       <button class="cta" type="submit" data-event="cta_leads_submit">Send</button>
@@ -293,6 +305,82 @@ document.addEventListener("submit",function(e){var f=e.target;if(f&&f.classList&
     <p id="lead-sent" role="status" hidden style="margin-top:12px">Thank you. Your note came through, and I'll reply by email.</p>
     <p style="margin-top:12px;font-size:14px;color:var(--muted)">What you send is used only to reply to you. It isn't added to a mailing list or passed to anyone else. No Stripe products are sold from this page.</p>
     <script>try{document.getElementById("lead-ts").value=String(Date.now());}catch(e){}</script>
+    <script>
+    (function () {
+      var form = document.querySelector(".lead-form");
+      if (!form) return;
+      var nameLetter = /\p{L}/u;
+      var emailRx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      var interests = { "pe-tech-health": 1, "expert-call": 1, permanent: 1, interim: 1, fractional: 1, board: 1, "founder-advisory": 1, "autonomy-ladder": 1, unsure: 1 };
+      var attempted = false;
+      var lock = false;
+      function messageFor(el) {
+        var v = el.value;
+        if (el.name === "name") {
+          if (!v.trim() || v !== v.trim()) return "Enter your name.";
+          if (v.length > 120 || !nameLetter.test(v)) return "Enter your name using letters.";
+          return "";
+        }
+        if (el.name === "email") {
+          var t = v.trim();
+          if (!t) return "Enter your email.";
+          if (v !== t || t.length > 120 || !emailRx.test(t)) return "Enter a valid email address.";
+          return "";
+        }
+        if (el.name === "interest") {
+          if (!v || v !== v.trim() || !interests[v]) return "Select an interest.";
+          return "";
+        }
+        return "";
+      }
+      function show(el, text) {
+        var err = document.getElementById(el.getAttribute("aria-describedby"));
+        if (!err) return;
+        if (text) {
+          err.textContent = text;
+          err.hidden = false;
+          el.setAttribute("aria-invalid", "true");
+        } else {
+          err.textContent = "";
+          err.hidden = true;
+          el.setAttribute("aria-invalid", "false");
+        }
+      }
+      function sync(el, reveal) {
+        var text = messageFor(el);
+        el.setCustomValidity(text);
+        if (reveal) show(el, text);
+        return text;
+      }
+      ["name", "email", "interest"].forEach(function (name) {
+        var el = form.elements[name];
+        el.addEventListener("input", function () { sync(el, attempted); });
+        el.addEventListener("change", function () { sync(el, attempted); });
+        el.addEventListener("invalid", function (e) {
+          e.preventDefault();
+          attempted = true;
+          show(el, messageFor(el) || "Check this field.");
+          if (!lock) {
+            lock = true;
+            el.focus();
+            setTimeout(function () { lock = false; }, 0);
+          }
+        });
+      });
+      form.addEventListener("submit", function (e) {
+        var first = null;
+        ["name", "email", "interest"].forEach(function (name) {
+          var el = form.elements[name];
+          if (sync(el, true) && !first) first = el;
+        });
+        if (first) {
+          e.preventDefault();
+          attempted = true;
+          first.focus();
+        }
+      });
+    })();
+    </script>
     <script>try{if(new URLSearchParams(location.search).get("lead")){document.getElementById("lead-sent").hidden=false;history.replaceState(null,"",location.pathname+location.hash);}}catch(e){}</script>
   </section>
 </main>

@@ -34,8 +34,10 @@ const INTERESTS = new Set([
   "unsure",
 ]);
 
-function bad(status, message) {
-  return new Response(JSON.stringify({ ok: false, error: message }), {
+function bad(status, message, fields) {
+  const body = { ok: false, error: message };
+  if (fields && Object.keys(fields).length) body.fields = fields;
+  return new Response(JSON.stringify(body), {
     status,
     headers: {
       "content-type": "application/json; charset=utf-8",
@@ -123,6 +125,41 @@ function clip(value, n) {
     .slice(0, n);
 }
 
+const EMAIL_RX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const NAME_LETTER = /\p{L}/u;
+
+function asText(value) {
+  return typeof value === "string" ? value : value == null ? "" : String(value);
+}
+
+/**
+ * Required fields for the contact form. Name and email must be present,
+ * within their max length, and equal to their trimmed form: whitespace-only
+ * and surrounding spaces are rejected, not stored. Name must contain a
+ * letter. Email must match the same shape the input pattern uses. Interest
+ * must be one of INTERESTS. The page shows these messages inline.
+ */
+export function leadFieldErrors(data) {
+  const errors = {};
+  const name = asText(data && data.name);
+  const email = asText(data && data.email);
+  const interest = asText(data && data.interest);
+
+  if (!name.trim() || name !== name.trim()) errors.name = "Enter your name.";
+  else if (name.length > MAX.name || !NAME_LETTER.test(name)) errors.name = "Enter your name using letters.";
+
+  const emailTrim = email.trim();
+  if (!emailTrim) errors.email = "Enter your email.";
+  else if (email !== emailTrim || emailTrim.length > MAX.email || !EMAIL_RX.test(emailTrim)) {
+    errors.email = "Enter a valid email address.";
+  }
+
+  if (!interest.trim() || interest !== interest.trim() || !INTERESTS.has(interest.trim())) {
+    errors.interest = "Select an interest.";
+  }
+  return errors;
+}
+
 function notifyOwner(context, record) {
   const svc = context.env && context.env.LEAD_NOTIFY;
   if (!svc || typeof svc.fetch !== "function") return false;
@@ -165,21 +202,16 @@ export async function onRequestPost(context) {
     return bad(400, "Could not read the form.");
   }
 
+  const errors = leadFieldErrors(data);
+  if (Object.keys(errors).length) {
+    return bad(400, errors.name || errors.email || errors.interest, errors);
+  }
+
   const name = clip(data.name, MAX.name);
   const email = clip(data.email, MAX.email).toLowerCase();
   const interest = clip(data.interest, MAX.interest);
   const notes = clip(data.notes, MAX.notes);
   const source = clip(data.source, MAX.source) || "kunjarbhaduri-com";
-
-  if (!email || !interest) {
-    return bad(400, "Email and interest are required.");
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return bad(400, "Email looks invalid.");
-  }
-  if (!INTERESTS.has(interest)) {
-    return bad(400, "Unknown interest.");
-  }
 
   const id = crypto.randomUUID();
   const created_at = new Date().toISOString();
