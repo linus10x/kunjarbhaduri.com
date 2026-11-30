@@ -32,7 +32,13 @@ Disallow: /
 User-agent: Applebot-Extended
 Disallow: /
 
+User-agent: CCBot
+Disallow: /
+
 User-agent: Bingbot
+Allow: /
+
+User-agent: Googlebot
 Allow: /
 
 Sitemap: https://kunjarbhaduri.com/sitemap.xml
