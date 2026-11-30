@@ -17,8 +17,13 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full history so sitemap lastmod can be checked against git.
+          fetch-depth: 0
       - name: SEO and AI crawl files
         run: python3 tools/check_seo.py
+      - name: SEO checker tests
+        run: python3 tests/check_seo.test.py
       - name: Collector tests
         run: node tests/collect.test.mjs
       - name: Lead form tests
