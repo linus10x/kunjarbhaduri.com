@@ -1,0 +1,88 @@
+{
+  "site": "https://kunjarbhaduri.com/",
+  "_note": "Edit this file, then run: python3 tools/build_site.py. The doors, latest list and two JSON-LD blocks in index.html are generated from it. CI runs: python3 tools/build_site.py --check",
+  "statement": "I build and run software and local businesses in Dallas, and lead technology work for PE-backed companies.",
+  "profiles": [
+    "https://www.linkedin.com/in/kunjarbhaduri/",
+    "https://kunjarbhaduri.substack.com/"
+  ],
+  "doors": [
+    {
+      "id": "autonomy_ladder",
+      "enabled": true,
+      "name": "Autonomy Ladder",
+      "url": "https://autonomy-ladder.io/",
+      "purpose": "Free A0 to A4 self-score for how much authority your AI agents have.",
+      "event": "door_autonomy_ladder",
+      "tag": "AI agent self-score"
+    },
+    {
+      "id": "dfw_phone_desk",
+      "enabled": true,
+      "name": "DFW Phone Desk",
+      "url": "https://dfwreplydesk.com/",
+      "purpose": "After-hours call answering and review replies for DFW home service shops.",
+      "event": "door_dfw_phone_desk",
+      "tag": "After-hours call answering"
+    },
+    {
+      "id": "ready_estates",
+      "enabled": true,
+      "name": "Ready Estates",
+      "url": "https://readyestates.us/",
+      "purpose": "Sell a Dallas-Fort Worth house for cash, as is.",
+      "event": "door_ready_estates",
+      "tag": "Cash offers on DFW houses"
+    },
+    {
+      "id": "fpa",
+      "enabled": true,
+      "name": "Foreclosure Prevention Authority",
+      "url": "https://foreclosurepreventionauthority.org/",
+      "purpose": "Plain-English help with DFW foreclosure sale notices.",
+      "event": "door_fpa",
+      "tag": "Foreclosure notice help"
+    },
+    {
+      "id": "ntci",
+      "enabled": true,
+      "name": "North Texas Capital Investments",
+      "url": "https://northtexascapitalinvestments.com/",
+      "purpose": "The Dallas company that owns and operates these businesses.",
+      "event": "door_ntci",
+      "tag": "The company behind them"
+    },
+    {
+      "id": "material_stakes",
+      "enabled": false,
+      "_note": "Switch enabled to true only after read.kunjarbhaduri.com (or materialstakes.com) resolves and returns 200. DNS was not live on 2026-12-14.",
+      "name": "Material Stakes",
+      "url": "https://read.kunjarbhaduri.com/",
+      "purpose": "The newsletter, on its own site.",
+      "event": "door_material_stakes",
+      "tag": "Newsletter"
+    }
+  ],
+  "latest": {
+    "items": [
+      {
+        "title": "Autonomy Ladder whitepaper",
+        "url": "https://autonomy-ladder.io/whitepaper",
+        "note": "The framework behind the self-score.",
+        "event": "latest_al_whitepaper"
+      },
+      {
+        "title": "January 5 sale guide",
+        "url": "https://foreclosurepreventionauthority.org/dfw-foreclosure-sale-january-2027/",
+        "note": "Foreclosure Prevention Authority: a plain-English guide for DFW homeowners.",
+        "event": "latest_fpa_sale_guide"
+      }
+    ],
+    "substack_rss": {
+      "enabled": false,
+      "feed": "https://kunjarbhaduri.substack.com/feed",
+      "max_items": 3,
+      "_note": "Build-time only. When true, tools/build_site.py fetches the feed once and writes the newest issues into index.html. The page never fetches at runtime."
+    }
+  }
+}
