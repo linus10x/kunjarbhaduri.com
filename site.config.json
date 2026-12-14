@@ -21,7 +21,7 @@
       "enabled": true,
       "name": "DFW Phone Desk",
       "url": "https://dfwreplydesk.com/",
-      "purpose": "Answers after-hours calls for DFW home service shops and pages the on-call tech, then the backup, then the owner until a person confirms. Also drafts Google review replies.",
+      "purpose": "Built to answer after-hours calls for DFW home service shops and page the on-call tech until someone picks up. Also drafts Google review replies.",
       "event": "door_dfw_phone_desk",
       "tag": "After-hours call answering"
     },
