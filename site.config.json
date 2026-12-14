@@ -1,7 +1,7 @@
 {
   "site": "https://kunjarbhaduri.com/",
   "_note": "Edit this file, then run: python3 tools/build_site.py. The doors, latest list and two JSON-LD blocks in index.html are generated from it. CI runs: python3 tools/build_site.py --check",
-  "statement": "I build and run software and local businesses in Dallas: AI governance tools, after-hours call answering for home service shops, and a cash home buyer.",
+  "statement": "I build and run software and local businesses in Dallas: AI governance tools, after-hours call answering for home service shops, and cash home buying.",
   "profiles": [
     "https://www.linkedin.com/in/kunjarbhaduri/",
     "https://kunjarbhaduri.substack.com/"
