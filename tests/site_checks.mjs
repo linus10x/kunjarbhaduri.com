@@ -61,6 +61,7 @@ function unesc(s) {
 function parse(rel) {
   const html = read(rel);
   const anchors = [...html.matchAll(/<a\b[^>]*>/gi)].map((m) => attrs(m[0]));
+  const buttons = [...html.matchAll(/<button\b[^>]*>/gi)].map((m) => attrs(m[0]));
   const metas = {};
   for (const m of html.matchAll(/<meta\b[^>]*>/gi)) {
     const a = attrs(m[0]);
@@ -69,7 +70,7 @@ function parse(rel) {
   }
   const ids = new Set([...html.matchAll(/\sid\s*=\s*"([^"]+)"/g)].map((m) => m[1]));
   const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-  return { html, anchors, metas, ids, ld };
+  return { html, anchors, buttons, metas, ids, ld };
 }
 const pages = {};
 for (const p of PAGES) pages[p] = parse(p);
@@ -194,10 +195,10 @@ for (const p of PAGES) {
 // 6. data-event
 const names = new Map();
 for (const p of PAGES) {
-  for (const a of pages[p].anchors) {
+  for (const a of pages[p].anchors.concat(pages[p].buttons)) {
     const cls = (a.class || "").split(/\s+/);
     const needs = cls.includes("door") || cls.includes("cta");
-    if (needs && !a["data-event"]) fail(p + ": " + (cls.includes("door") ? "door" : "cta") + " without data-event: " + a.href);
+    if (needs && !a["data-event"]) fail(p + ": " + (cls.includes("door") ? "door" : "cta") + " without data-event: " + (a.href || a.type || "button"));
     if (a["data-event"]) {
       if (!EVENT_RX.test(a["data-event"])) fail(p + ": bad data-event " + a["data-event"]);
       const key = p + "|" + a["data-event"];
