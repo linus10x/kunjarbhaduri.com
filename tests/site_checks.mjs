@@ -16,7 +16,7 @@ const TEXT_EXT = [".html", ".txt"];
 const BANNED = ["advisory", "gartner", "broadridge", "wipro", "cognizant", "permanent role", "my career"];
 const EVENT_RX = /^[a-z0-9_]{1,48}$/;
 // Hosts that answer automated requests with a block code even when the page is fine.
-const SOFT = { "www.linkedin.com": [999, 403, 429] };
+const SOFT = { "www.linkedin.com": [999, 403, 429], "kunjarbhaduri.substack.com": [403, 429] };
 
 const errors = [];
 const warnings = [];
