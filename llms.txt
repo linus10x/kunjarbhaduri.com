@@ -18,14 +18,9 @@ The site has one page: the home page.
 - Foreclosure Prevention Authority: https://foreclosurepreventionauthority.org/ (plain-English help with DFW foreclosure sale notices)
 - North Texas Capital Investments: https://northtexascapitalinvestments.com/ (the Dallas company that owns and operates these businesses)
 
-## Not in this file
-
-- No street address.
-- Draft PR #1 on this repo is a separate essays hub and is not this change.
-
 ## Contact
 
 - LinkedIn: https://www.linkedin.com/in/kunjarbhaduri/
 - Book 15 minutes: https://calendly.com/kunjarbhaduri/intro
 - Email: kunjar@northtexascapitalinvestments.com
-- I am also open to board roles.
+- He is also open to board roles.
