@@ -1,7 +1,7 @@
 {
   "site": "https://kunjarbhaduri.com/",
   "_note": "Edit this file, then run: python3 tools/build_site.py. The doors, latest list and two JSON-LD blocks in index.html are generated from it. CI runs: python3 tools/build_site.py --check",
-  "statement": "I build and run software and local businesses in Dallas.",
+  "statement": "I build and run software and local businesses in Dallas: AI governance tools, after-hours call answering for home service shops, and a cash home buyer.",
   "profiles": [
     "https://www.linkedin.com/in/kunjarbhaduri/",
     "https://kunjarbhaduri.substack.com/"
@@ -12,7 +12,7 @@
       "enabled": true,
       "name": "Autonomy Ladder",
       "url": "https://autonomy-ladder.io/",
-      "purpose": "Free A0 to A4 self-score for how much authority your AI agents have.",
+      "purpose": "Free self-score for how much authority your AI agents have, from A0 (reads and recommends) to A4 (runs in production). Seven questions, no account.",
       "event": "door_autonomy_ladder",
       "tag": "AI agent self-score"
     },
@@ -21,7 +21,7 @@
       "enabled": true,
       "name": "DFW Phone Desk",
       "url": "https://dfwreplydesk.com/",
-      "purpose": "After-hours call answering and review replies for DFW home service shops.",
+      "purpose": "Answers after-hours calls for DFW home service shops and pages the on-call tech, then the backup, then the owner until a person confirms. Also drafts Google review replies.",
       "event": "door_dfw_phone_desk",
       "tag": "After-hours call answering"
     },
@@ -30,7 +30,7 @@
       "enabled": true,
       "name": "Ready Estates",
       "url": "https://readyestates.us/",
-      "purpose": "Sell a Dallas-Fort Worth house for cash, as is.",
+      "purpose": "Buys houses in Dallas-Fort Worth for cash, as is, straight from the owner. No repairs and no agent commissions.",
       "event": "door_ready_estates",
       "tag": "Cash sales of DFW houses"
     },
@@ -39,7 +39,7 @@
       "enabled": true,
       "name": "Foreclosure Prevention Authority",
       "url": "https://foreclosurepreventionauthority.org/",
-      "purpose": "Plain-English help with DFW foreclosure sale notices.",
+      "purpose": "Free plain-English information for DFW homeowners who got a foreclosure sale notice. A private business, not a government agency. It cannot stop or delay a sale.",
       "event": "door_fpa",
       "tag": "Foreclosure notice help"
     },
@@ -48,7 +48,7 @@
       "enabled": true,
       "name": "North Texas Capital Investments",
       "url": "https://northtexascapitalinvestments.com/",
-      "purpose": "The Dallas company that owns and operates these businesses.",
+      "purpose": "The Dallas holding company that operates Ready Estates, DFW Phone Desk and Autonomy Ladder, and lists each business and where to find it.",
       "event": "door_ntci",
       "tag": "The company behind them"
     },
@@ -72,7 +72,7 @@
         "event": "latest_al_whitepaper"
       },
       {
-        "title": "January 5 sale guide",
+        "title": "January 5, 2027 sale guides",
         "url": "https://foreclosurepreventionauthority.org/dfw-foreclosure-sale-january-2027/",
         "note": "Foreclosure Prevention Authority: a plain-English guide for DFW homeowners.",
         "event": "latest_fpa_sale_guide"
