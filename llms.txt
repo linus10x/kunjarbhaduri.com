@@ -1,19 +1,14 @@
 # Kunjar Bhaduri
 
-> Kunjar Bhaduri builds and runs software and local businesses in Dallas, Texas, and leads technology work for PE-backed companies.
+> Kunjar Bhaduri builds and runs software and local businesses in Dallas, Texas.
 
 Site: https://kunjarbhaduri.com/
 Full page text: https://kunjarbhaduri.com/llms-full.txt
-The site has two pages: the home page and Work with me.
+The site has one page: the home page.
 
 ## Pages
 
-- [Home](https://kunjarbhaduri.com/): links to the sites he runs, a subscribe link for the Material Stakes newsletter, the latest items, the four ways to work with him, the free Autonomy Ladder self-score, and a contact form. Contact is the LinkedIn profile linked from the page, Calendly, or the lead form on the page.
-- [Work with me](https://kunjarbhaduri.com/work-with-me/): four offers, each with who it is for, what you get, timeline and how to start.
-  - Tech Health snapshot for private equity portfolio companies: a read-only review of systems, access, backups and recovery, vendors and code, a Tech Health Index score from 0 to 100, and a written readout for the sponsor and CEO. About three weeks. Fixed fee, quoted after a 15-minute call. Optional quarterly portfolio monitoring (per company per month) and a CTO on call retainer.
-  - Fractional or interim CTO, CIO or Chief AI Officer for PE-backed and financial services companies, starting with a 100-day plan.
-  - Expert calls and short consulting projects for investors, consultants and corporate development teams. Hourly rate on request. No confidential client information, and no calls that conflict with a current engagement.
-  - AI governance reviews and board roles, using the Autonomy Ladder A0 to A4 framework. A governance review of one system takes about two weeks. The ladder does not establish regulatory compliance or replace model validation.
+- [Home](https://kunjarbhaduri.com/): links to the sites he runs, a subscribe link for the Material Stakes newsletter, the latest items, the free Autonomy Ladder self-score, and a contact form. Contact is the LinkedIn profile linked from the page, Calendly, or the lead form on the page.
 
 ## Sites he runs
 
@@ -33,3 +28,4 @@ The site has two pages: the home page and Work with me.
 - LinkedIn: https://www.linkedin.com/in/kunjarbhaduri/
 - Book 15 minutes: https://calendly.com/kunjarbhaduri/intro
 - Email: kunjar@northtexascapitalinvestments.com
+- I am also open to board roles.

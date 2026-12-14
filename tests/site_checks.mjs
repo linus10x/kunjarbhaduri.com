@@ -11,9 +11,10 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OFFLINE = process.argv.includes("--offline");
 const ORIGIN = "https://kunjarbhaduri.com";
-const PAGES = ["index.html", "work-with-me/index.html"];
+const PAGES = ["index.html"];
 const TEXT_EXT = [".html", ".txt"];
-const BANNED = ["advisory", "gartner", "broadridge", "wipro", "cognizant", "permanent role", "my career"];
+const BANNED = ["advisory", "gartner", "broadridge", "wipro", "cognizant", "permanent role", "my career",
+  "consulting", "retainer", "fractional", "interim", "vendor selection", "build-versus-buy", "work-with-me", "expert network", "expert call"];
 const EVENT_RX = /^[a-z0-9_]{1,48}$/;
 // Hosts that answer automated requests with a block code even when the page is fine.
 const SOFT = { "www.linkedin.com": [999, 403, 429], "kunjarbhaduri.substack.com": [403, 429] };

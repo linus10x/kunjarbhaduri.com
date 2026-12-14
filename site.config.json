@@ -1,7 +1,7 @@
 {
   "site": "https://kunjarbhaduri.com/",
   "_note": "Edit this file, then run: python3 tools/build_site.py. The doors, latest list and two JSON-LD blocks in index.html are generated from it. CI runs: python3 tools/build_site.py --check",
-  "statement": "I build and run software and local businesses in Dallas, and lead technology work for PE-backed companies.",
+  "statement": "I build and run software and local businesses in Dallas.",
   "profiles": [
     "https://www.linkedin.com/in/kunjarbhaduri/",
     "https://kunjarbhaduri.substack.com/"
@@ -32,7 +32,7 @@
       "url": "https://readyestates.us/",
       "purpose": "Sell a Dallas-Fort Worth house for cash, as is.",
       "event": "door_ready_estates",
-      "tag": "Cash offers on DFW houses"
+      "tag": "Cash sales of DFW houses"
     },
     {
       "id": "fpa",

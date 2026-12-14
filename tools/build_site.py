@@ -98,7 +98,7 @@ def render_person(cfg):
         "url": cfg["site"],
         "email": EMAIL,
         "sameAs": same,
-        "description": "Builds and runs software and local businesses in Dallas, Texas, and leads technology work for PE-backed companies.",
+        "description": "Builds and runs software and local businesses in Dallas, Texas.",
     })
 
 
