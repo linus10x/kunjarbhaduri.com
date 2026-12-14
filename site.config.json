@@ -55,7 +55,7 @@
     {
       "id": "material_stakes",
       "enabled": false,
-      "_note": "Switch enabled to true only after read.kunjarbhaduri.com (or materialstakes.com) resolves and returns 200. DNS was not live on 2026-12-14.",
+      "_note": "Switch enabled to true only after Kunjar decides to show the Material Stakes door. On 2026-12-14 read.kunjarbhaduri.com began redirecting to kunjarbhaduri.substack.com.",
       "name": "Material Stakes",
       "url": "https://read.kunjarbhaduri.com/",
       "purpose": "The newsletter, on its own site.",
