@@ -72,7 +72,7 @@ class Page(HTMLParser):
             self.text.append(data)
 
 
-EXTRA_PAGES = []  # /work-with-me/ was removed; it 301s to /#contact
+EXTRA_PAGES = [("board/index.html", "https://kunjarbhaduri.com/board/")]  # /work-with-me/ was removed; it 301s to /#contact
 
 
 def check_extra_page(rel, url, sitemap):

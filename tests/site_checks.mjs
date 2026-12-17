@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OFFLINE = process.argv.includes("--offline");
 const ORIGIN = "https://kunjarbhaduri.com";
-const PAGES = ["index.html"];
+const PAGES = ["index.html", "board/index.html"];
 const TEXT_EXT = [".html", ".txt"];
 const BANNED = ["advisory", "gartner", "broadridge", "wipro", "cognizant", "permanent role", "my career",
   "consulting", "retainer", "fractional", "interim", "vendor selection", "build-versus-buy", "work-with-me", "expert network", "expert call"];

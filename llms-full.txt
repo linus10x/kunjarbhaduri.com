@@ -2,7 +2,7 @@
 
 > Kunjar Bhaduri builds and runs software and local businesses in Dallas, Texas.
 >
-> Full text of the home page. No street address.
+> Full text of the home page and the board roles page. No street address.
 
 
 ## https://kunjarbhaduri.com/
@@ -29,3 +29,22 @@ How do I get in touch? Book 15 minutes on Calendly, message me on LinkedIn, or u
 Booking: https://calendly.com/kunjarbhaduri/intro
 Email: kunjar@northtexascapitalinvestments.com
 Lead form posts to /api/leads (no auto-email).
+
+
+## https://kunjarbhaduri.com/board/
+
+Independent board roles in AI governance and technology risk. Board roles, Dallas-Fort Worth.
+
+I am based in Dallas and open to independent board director roles. These are the areas I cover for a board, with the work and writing behind each.
+
+AI governance and AI agent oversight. How much authority an AI system gets, who granted it, and how it is taken back. I wrote the Autonomy Ladder, a framework that runs from A0, where an agent only reads and recommends, to A4, where it runs in production. It has a free self-score and six open governance libraries for banking, payments, financial services, healthcare payer, private capital and commercial real estate.
+
+Cloud and security risk. What a vendor or platform commitment would cost to leave, who owns the data, and which security requirements come with it. I write about these questions in Material Stakes, my newsletter on AI, cloud, security, markets and deals.
+
+Deals and operating oversight. The operating decisions that follow a deal, and what a board, CEO and private equity sponsor should agree on. I run North Texas Capital Investments, the Dallas holding company that operates Ready Estates, DFW Phone Desk and Autonomy Ladder.
+
+Leadership transitions. Defining the transition a company needs before the board starts a search for the person to lead it.
+
+Writing for boards: Ask for the exit cost before the feature list (https://kunjarbhaduri.substack.com/p/ask-for-the-exit-cost-before-the). Leadership transitions (https://kunjarbhaduri.substack.com/p/define-the-transition-before-you). Who Should Control the World's AI? (https://kunjarbhaduri.substack.com/p/who-should-control-the-worlds-ai). Autonomy Ladder whitepaper (https://autonomy-ladder.io/whitepaper).
+
+Contact me about a board role: use the form on the home page (https://kunjarbhaduri.com/#contact) and pick Board role from the list. It goes to my own inbox, and I reply by email. Booking: https://calendly.com/kunjarbhaduri/intro. LinkedIn: https://www.linkedin.com/in/kunjarbhaduri/
