@@ -4,12 +4,11 @@
 
 Site: https://kunjarbhaduri.com/
 Full page text: https://kunjarbhaduri.com/llms-full.txt
-The site has two pages: the home page and the board roles page.
+The site has one page: the home page.
 
 ## Pages
 
 - [Home](https://kunjarbhaduri.com/): links to the sites he runs, a subscribe link for the Material Stakes newsletter, the latest items, the free Autonomy Ladder self-score, and a contact form. Contact is the LinkedIn profile linked from the page, Calendly, or the lead form on the page.
-- [Board roles](https://kunjarbhaduri.com/board/): Kunjar Bhaduri is open to independent board director roles. He is based in Dallas. Areas he covers for a board: AI governance and AI agent oversight, cloud and security risk, deals and operating oversight, and leadership transitions. Contact is the form on the home page with Board role chosen, Calendly, or LinkedIn.
 
 ## Sites he runs
 
