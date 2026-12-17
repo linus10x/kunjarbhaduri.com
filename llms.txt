@@ -19,6 +19,11 @@ The site has two pages: the home page and the board roles page.
 - Foreclosure Prevention Authority: https://foreclosurepreventionauthority.org/ (plain-English help with DFW foreclosure sale notices)
 - North Texas Capital Investments: https://northtexascapitalinvestments.com/ (the Dallas company that owns and operates these businesses)
 
+## Writing
+
+- [Material Stakes](https://kunjarbhaduri.substack.com/): Kunjar Bhaduri's newsletter on Substack.
+- Subscribe: https://kunjarbhaduri.substack.com/subscribe
+
 ## Contact
 
 - LinkedIn: https://www.linkedin.com/in/kunjarbhaduri/
