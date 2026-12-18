@@ -189,9 +189,10 @@ console.log("leads: all tests passed");
   assert.equal(emailPat.test("pat@example"), false);
 
   const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  const wwm = readFileSync(new URL("../work-with-me/index.html", import.meta.url), "utf8");
+  // /work-with-me/ was removed from main and now 301s to /#contact, so the board page is the other page to check.
+  const board = readFileSync(new URL("../board/index.html", import.meta.url), "utf8");
   assert.equal((home.match(/<form\b/g) || []).length, 1);
-  assert.equal((wwm.match(/<form\b/g) || []).length, 0);
+  assert.equal((board.match(/<form\b/g) || []).length, 0);
   const nameTag = home.match(/<input id="name"[^>]*>/)[0];
   const emailTag = home.match(/<input id="email"[^>]*>/)[0];
   assert.match(nameTag, /\srequired(?:\s|>)/);
