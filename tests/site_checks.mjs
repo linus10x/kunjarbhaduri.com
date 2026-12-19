@@ -48,6 +48,12 @@ for (const f of scanFiles) {
   for (const term of BANNED) if (t.includes(term)) fail(f + ": banned term '" + term + "'");
 }
 
+// 1b. Phone Desk claim parity with dfwreplydesk.com: the desk does not call or page anyone.
+const PAGING_CLAIM = /page the on-call tech|until someone picks up/i;
+for (const f of scanFiles) {
+  if (PAGING_CLAIM.test(read(f))) fail(f + ": says Phone Desk pages the on-call tech; dfwreplydesk.com says the desk does not call or page anyone");
+}
+
 // 2. Parse pages
 function attrs(tag) {
   const o = {};
