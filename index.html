@@ -44,17 +44,17 @@
 /* Layout: one reading column of a CTO's case file. Navy masthead band, then dated engagements as a ledger, then contact. */
 :root{
   --ink:#122033; --ground:#F6F7F9; --panel:#FFFFFF; --rule:#D9DEE6; --muted:#556274;
-  --navy:#0E1A2B; --navy-fg:#F4F2EC; --gold:#9A6B12; --gold-on-navy:#E2C27A;
+  --navy:#0E1A2B; --navy-fg:#F4F2EC; --gold:#7D550C; --gold-on-navy:#E2C27A; --req:#8E1B1B;
   --serif:'Source Serif 4', Georgia, 'Times New Roman', serif;
   --sans:'IBM Plex Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
   --mono:'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --ink:#E7EAF0; --ground:#0B1422; --panel:#111D30; --rule:#24344B; --muted:#9AA6B7;
-  --navy:#081120; --navy-fg:#F4F2EC; --gold:#E2C27A; --gold-on-navy:#E2C27A; color-scheme:dark}}
+  --navy:#081120; --navy-fg:#F4F2EC; --gold:#E2C27A; --gold-on-navy:#E2C27A; --req:#F3B4B4; color-scheme:dark}}
 :root[data-theme="dark"]{
   --ink:#E7EAF0; --ground:#0B1422; --panel:#111D30; --rule:#24344B; --muted:#9AA6B7;
-  --navy:#081120; --navy-fg:#F4F2EC; --gold:#E2C27A; --gold-on-navy:#E2C27A; color-scheme:dark}
+  --navy:#081120; --navy-fg:#F4F2EC; --gold:#E2C27A; --gold-on-navy:#E2C27A; --req:#F3B4B4; color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0}
 body{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6}
@@ -83,7 +83,12 @@ footer{padding-block:24px 40px;color:var(--muted);font-size:13px}
 .mast .cta-secondary:hover{background:var(--navy-fg);color:var(--navy)}
 .lead-form label{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
 .lead-form input,.lead-form select,.lead-form textarea{width:100%;max-width:28rem;padding:10px 12px;margin:0 0 14px;border:1px solid var(--rule);border-radius:4px;font:inherit;background:var(--panel);color:var(--ink)}
-.lead-form button{font:inherit;cursor:pointer;border:0}
+.lead-form button{font:inherit;cursor:pointer;border:0;display:block}
+.lead-form textarea{display:block;margin-bottom:0}
+.lead-form .form-actions{display:block;clear:both;width:100%;margin-top:16px}
+.lead-form .req{color:var(--req);margin-left:2px}
+.lead-form .form-note{margin:0 0 14px;font-size:13px;color:var(--muted)}
+.hero-note{margin:18px 0 0;font-size:15px;color:#D9DEE6}
 .lead-form .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .lead-form .field-error{max-width:28rem;margin:-8px 0 14px;font-size:13px;line-height:1.4;color:#8E1B1B}
 .lead-form input[aria-invalid="true"],.lead-form select[aria-invalid="true"],.lead-form textarea[aria-invalid="true"]{border-color:#8E1B1B}
@@ -107,6 +112,18 @@ footer{padding-block:24px 40px;color:var(--muted);font-size:13px}
 .latest span{font-size:15px;color:var(--muted)}
 footer a{color:inherit}
 .contact a{overflow-wrap:anywhere}
+/* Primary nav: one compact row, same on every page. */
+.topnav{background:var(--navy);color:var(--navy-fg);border-bottom:1px solid rgba(244,242,236,.14)}
+.topnav .wrap{display:flex;flex-wrap:nowrap;align-items:center;gap:4px 22px}
+.topnav a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500;color:var(--navy-fg);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+.topnav a:hover{border-bottom-color:var(--gold-on-navy)}
+.topnav a[aria-current="page"]{font-weight:600;border-bottom-color:var(--gold-on-navy)}
+.topnav a:focus-visible{outline:2px solid var(--gold-on-navy);outline-offset:-2px}
+@media (max-width:560px){.topnav .wrap{gap:0 16px}.topnav a{font-size:13px}}
+/* Link affordance: titles in lists read as links without hover. */
+.latest strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--muted)}
+.latest a:hover strong,.latest a:focus-visible strong{text-decoration-color:var(--gold);text-decoration-thickness:2px}
+.door:hover .door-name,.door:focus-visible .door-name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 </style>
 <script>
 (function(){var q=window.kbEvents=window.kbEvents||[];
@@ -121,6 +138,15 @@ document.addEventListener("submit",function(e){var f=e.target;if(f&&f.classList&
 </head>
 <body>
 
+<nav class="topnav" aria-label="Primary">
+  <div class="wrap">
+    <a href="/" aria-current="page" data-event="nav_home">Home</a>
+    <a href="/board/" data-event="nav_board">Board Roles</a>
+    <a href="/#newsletter" data-event="nav_writing">Writing</a>
+    <a href="/#contact" data-event="nav_contact">Contact</a>
+  </div>
+</nav>
+
 <header class="mast">
   <div class="wrap">
     <p class="roles">Dallas, Texas</p>
@@ -130,6 +156,7 @@ document.addEventListener("submit",function(e){var f=e.target;if(f&&f.classList&
       <a class="cta" href="https://calendly.com/kunjarbhaduri/intro" data-event="cta_book_hero">Book a 15-minute call</a>
       <a class="cta cta-secondary" href="#doors" data-event="cta_doors_hero">See what I run</a>
     </p>
+    <p class="hero-note">I am also open to <a href="/board/" data-event="hero_board_link">independent board roles</a> in AI governance.</p>
   </div>
 </header>
 
@@ -177,7 +204,7 @@ document.addEventListener("submit",function(e){var f=e.target;if(f&&f.classList&
     <h2 id="h-contact">Get in touch</h2>
     <p>Book a short call or message me on LinkedIn. Prefer to write first? Use the form below. It goes to my own inbox, and I reply by email. I am open to <a href="/board/" data-event="contact_board_page">board roles</a> too.</p>
     <p class="cta-row">
-      <a class="cta" href="https://calendly.com/kunjarbhaduri/intro" data-event="cta_book_contact">Book a 15-minute call</a>
+      <a class="cta cta-secondary" href="https://calendly.com/kunjarbhaduri/intro" data-event="cta_book_contact">Book a 15-minute call</a>
       <a class="cta cta-secondary" href="https://www.linkedin.com/in/kunjarbhaduri/" data-event="cta_linkedin_contact">Message me on LinkedIn</a>
     </p>
     <p>Email: <a href="mailto:kunjar@northtexascapitalinvestments.com" data-event="cta_email_contact">kunjar@northtexascapitalinvestments.com</a></p>
@@ -185,14 +212,15 @@ document.addEventListener("submit",function(e){var f=e.target;if(f&&f.classList&
       <input type="hidden" name="source" value="kunjarbhaduri-com">
       <input type="hidden" name="ts" id="lead-ts" value="">
       <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-      <label for="name">Name</label>
-      <input id="name" name="name" type="text" required maxlength="120" autocomplete="name" pattern="(?!\s)(?!.*\s$).*\p{L}.*" aria-describedby="name-error" aria-invalid="false">
+      <p class="form-note">Fields marked * are required.</p>
+      <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
+      <input id="name" name="name" type="text" required aria-required="true" maxlength="120" autocomplete="name" pattern="(?!\s)(?!.*\s$).*\p{L}.*" aria-describedby="name-error" aria-invalid="false">
       <p id="name-error" class="field-error" role="alert" hidden></p>
-      <label for="email">Email</label>
-      <input id="email" name="email" type="email" required maxlength="120" autocomplete="email" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" aria-describedby="email-error" aria-invalid="false">
+      <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+      <input id="email" name="email" type="email" required aria-required="true" maxlength="120" autocomplete="email" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" aria-describedby="email-error" aria-invalid="false">
       <p id="email-error" class="field-error" role="alert" hidden></p>
-      <label for="interest">What is this about?</label>
-      <select id="interest" name="interest" required aria-describedby="interest-error" aria-invalid="false">
+      <label for="interest">What is this about? <span class="req" aria-hidden="true">*</span></label>
+      <select id="interest" name="interest" required aria-required="true" aria-describedby="interest-error" aria-invalid="false">
         <option value="" disabled selected>Choose one</option>
         <option value="board">Board role</option>
         <option value="autonomy-ladder">Autonomy Ladder</option>
@@ -201,7 +229,9 @@ document.addEventListener("submit",function(e){var f=e.target;if(f&&f.classList&
       <p id="interest-error" class="field-error" role="alert" hidden></p>
       <label for="notes">Notes (optional)</label>
       <textarea id="notes" name="notes" rows="3" maxlength="1000"></textarea>
-      <button class="cta" type="submit" data-event="cta_leads_submit">Send my note</button>
+      <div class="form-actions">
+        <button class="cta" type="submit" data-event="cta_leads_submit">Send my note</button>
+      </div>
     </form>
     <p id="lead-sent" role="status" hidden style="margin-top:12px">Thank you. Your note came through, and I'll reply by email.</p>
     <p style="margin-top:12px;font-size:14px;color:var(--muted)">What you send is used only to reply to you. It isn't added to a mailing list or passed to anyone else.</p>
@@ -285,6 +315,7 @@ document.addEventListener("submit",function(e){var f=e.target;if(f&&f.classList&
       });
     })();
     </script>
+    <script>try{var tp={"board-role":"board"}[new URLSearchParams(location.search).get("topic")],sel=document.getElementById("interest");if(tp&&sel){sel.value=tp;sel.dispatchEvent(new Event("change",{bubbles:true}));}}catch(e){}</script>
     <script>try{if(new URLSearchParams(location.search).get("lead")){document.getElementById("lead-sent").hidden=false;history.replaceState(null,"",location.pathname+location.hash);}}catch(e){}</script>
   </section>
 
