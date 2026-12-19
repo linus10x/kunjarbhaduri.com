@@ -181,7 +181,7 @@ const CAMPAIGN_COUNTIES = new Set(["dallas", "tarrant", "collin", "denton", "roc
 // Page-level campaigns used on dfwreplydesk.com links. Accepted for site "dfwreplydesk" only.
 const DFW_CAMPAIGNS = new Set([
   "answering-service-cost", "birdeye-vs-reply-desk", "dallas-unanswered-reviews-audit", "demo",
-  "desks-sprint", "desks-trial-14d", "estimate-desk", "hire-desk", "home-sprint", "home-trial-14d",
+  "desks-sprint", "desks-trial-14d", "estimate-desk", "hire-desk", "home-hero-trial-14d", "home-sprint", "home-trial-14d",
   "hvac-after-hours", "invoice-desk", "one-star-review-cost", "phone-desk", "phone-desk-reply-addon",
   "phone-desk-sticky", "phone-desk-trial", "phone-desk-trial-14d", "plumber-after-hours", "post-desk",
   "pricing", "pricing-estimate", "pricing-hire", "pricing-invoice", "pricing-phone", "pricing-post",
