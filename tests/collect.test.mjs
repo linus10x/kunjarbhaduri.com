@@ -102,6 +102,39 @@ await t("utm and door values are a finite vocabulary", () => {
   assert.equal(vocab("door", "medium"), "door");
   assert.equal(vocab("", "source"), "");
 });
+const DFW = ("answering-service-cost birdeye-vs-reply-desk dallas-unanswered-reviews-audit demo desks-sprint desks-trial-14d " +
+  "estimate-desk hire-desk home-hero-trial-14d home-sprint home-trial-14d hvac-after-hours invoice-desk one-star-review-cost phone-desk " +
+  "phone-desk-reply-addon phone-desk-sticky phone-desk-trial phone-desk-trial-14d plumber-after-hours post-desk pricing " +
+  "pricing-estimate pricing-hire pricing-invoice pricing-phone pricing-post pricing-reply pricing-reply-addon " +
+  "pricing-review-ask pricing-sprint pricing-trial-14d reply-desk review-ask-desk review-reply-sprint review-reply-sticky " +
+  "ruby-vs-flat-rate start start-thanks territories").split(" ");
+const campaignOf = (site, utm_campaign) => minimizeRecord({ site, event: "page_view", page: "/", utm_campaign }).utm_campaign;
+await t("dfwreplydesk campaigns kept for dfwreplydesk", () => {
+  assert.equal(DFW.length, 40);
+  for (const c of DFW) assert.equal(campaignOf("dfwreplydesk", c), c);
+});
+await t("dfwreplydesk campaigns are other for other sites", () => {
+  for (const site of ["readyestates", "ntci"]) {
+    for (const c of DFW) assert.equal(campaignOf(site, c), "other", `${site} ${c}`);
+    assert.equal(campaignOf(site, "email-denton"), "email-denton");
+    assert.equal(campaignOf(site, "post-2026-11-25"), "post-2026-11-25");
+  }
+  assert.equal(vocab("phone-desk-trial", "campaign"), "other");
+});
+await t("dfwreplydesk keeps old rules and rejects free text", () => {
+  assert.equal(campaignOf("dfwreplydesk", "email-denton"), "email-denton");
+  assert.equal(campaignOf("dfwreplydesk", "post-2026-11-25"), "post-2026-11-25");
+  for (const bad of ["phone-desk-trial-x", "PHONE DESK", "phone desk", "jane doe", "4695550100", "469-555-0100",
+    "someone@mail.invalid", "pricing-", "-pricing", "pricing-reply-addon-2", "phone_desk", "start thanks"]) {
+    assert.equal(campaignOf("dfwreplydesk", bad), "other", bad);
+  }
+  assert.equal(campaignOf("dfwreplydesk", ""), "");
+});
+await t("dfwreplydesk campaign stored end to end", async () => {
+  const env = { ANALYTICS: kv() };
+  await onRequestPost({ request: post({ site: "dfwreplydesk", event: "page_view", page: "/", utm_campaign: "phone-desk-trial" }, "https://dfwreplydesk.com"), env });
+  assert.equal(JSON.parse([...env.ANALYTICS.m.values()][0]).utm_campaign, "phone-desk-trial");
+});
 await t("ntci 913fadf-shaped canary payload stores no canary", async () => {
   const env = { ANALYTICS: kv() };
   const body = { site: "ntci", event: "page_view", page: "/products", referrer: "https://canary-person.example.invalid/p?phone=CANARY",

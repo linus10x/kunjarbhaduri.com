@@ -1,5 +1,5 @@
 /**
- * POST /api/collect — first-party, cookieless event collector for all five
+ * POST /api/collect: first-party, cookieless event collector for all five
  * Kunjar Bhaduri web properties. GET /api/collect?day=YYYY-MM-DD returns one
  * day's events as JSON for the daily digest (read key required).
  *
@@ -178,13 +178,25 @@ const SOURCES = new Set([
 const MEDIUMS = new Set(["door", "email", "social", "referral", "organic", "profile", "video", "newsletter", "community"]);
 const CAMPAIGN_CHANNELS = new Set(["guide", "email", "gbp", "referral", "bigdog", "social", "card"]);
 const CAMPAIGN_COUNTIES = new Set(["dallas", "tarrant", "collin", "denton", "rockwall", "kaufman", "ellis", "johnson", "parker", "dfw"]);
+// Page-level campaigns used on dfwreplydesk.com links. Accepted for site "dfwreplydesk" only.
+const DFW_CAMPAIGNS = new Set([
+  "answering-service-cost", "birdeye-vs-reply-desk", "dallas-unanswered-reviews-audit", "demo",
+  "desks-sprint", "desks-trial-14d", "estimate-desk", "hire-desk", "home-hero-trial-14d", "home-sprint", "home-trial-14d",
+  "hvac-after-hours", "invoice-desk", "one-star-review-cost", "phone-desk", "phone-desk-reply-addon",
+  "phone-desk-sticky", "phone-desk-trial", "phone-desk-trial-14d", "plumber-after-hours", "post-desk",
+  "pricing", "pricing-estimate", "pricing-hire", "pricing-invoice", "pricing-phone", "pricing-post",
+  "pricing-reply", "pricing-reply-addon", "pricing-review-ask", "pricing-sprint", "pricing-trial-14d",
+  "reply-desk", "review-ask-desk", "review-reply-sprint", "review-reply-sticky", "ruby-vs-flat-rate",
+  "start", "start-thanks", "territories",
+]);
 
-export function vocab(value, kind) {
+export function vocab(value, kind, site) {
   const v = typeof value === "string" ? value.trim().toLowerCase().slice(0, 64) : "";
   if (!v) return "";
   if (kind === "source") return SOURCES.has(v) ? v : "other";
   if (kind === "medium") return MEDIUMS.has(v) ? v : "other";
   if (kind === "campaign") {
+    if (site === "dfwreplydesk" && DFW_CAMPAIGNS.has(v)) return v;
     // Dated social posts ("post-2026-11-25"): a real calendar date only, so the
     // value carries no free text. Lets each LinkedIn/X post be counted on its own.
     const post = /^post-(\d{4})-(\d{2})-(\d{2})$/.exec(v);
@@ -208,7 +220,7 @@ export function minimizeRecord(r) {
     ref: referrer ? referrer.slice(8) : "",
     utm_source: vocab(r && r.utm_source, "source"),
     utm_medium: vocab(r && r.utm_medium, "medium"),
-    utm_campaign: vocab(r && r.utm_campaign, "campaign"),
+    utm_campaign: vocab(r && r.utm_campaign, "campaign", r && r.site),
     door: vocab(r && r.door, "source"),
     device: ["mobile", "tablet", "desktop"].includes(r && r.device) ? r.device : "",
     ts: r && r.ts,
