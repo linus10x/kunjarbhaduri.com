@@ -130,6 +130,15 @@ await t("dfwreplydesk keeps old rules and rejects free text", () => {
   }
   assert.equal(campaignOf("dfwreplydesk", ""), "");
 });
+await t("dfwreplydesk allowlist matches the raw campaign exactly", () => {
+  assert.equal(campaignOf("dfwreplydesk", "pricing"), "pricing");
+  for (const variant of ["PRICING", " pricing ", "Pricing", "\tpricing", "pricing\n", "pricing\u00a0", "\u00a0pricing", "PHONE-DESK-TRIAL", " phone-desk-trial"]) {
+    assert.equal(campaignOf("dfwreplydesk", variant), "other", JSON.stringify(variant));
+  }
+  for (const slug of ["phone-desk-trial", "home-hero-trial-14d", "territories"]) {
+    assert.equal(campaignOf("dfwreplydesk", slug), slug);
+  }
+});
 await t("dfwreplydesk campaign stored end to end", async () => {
   const env = { ANALYTICS: kv() };
   await onRequestPost({ request: post({ site: "dfwreplydesk", event: "page_view", page: "/", utm_campaign: "phone-desk-trial" }, "https://dfwreplydesk.com"), env });

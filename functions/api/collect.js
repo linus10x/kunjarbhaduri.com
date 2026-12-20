@@ -196,7 +196,9 @@ export function vocab(value, kind, site) {
   if (kind === "source") return SOURCES.has(v) ? v : "other";
   if (kind === "medium") return MEDIUMS.has(v) ? v : "other";
   if (kind === "campaign") {
-    if (site === "dfwreplydesk" && DFW_CAMPAIGNS.has(v)) return v;
+    // Exact match on the raw value only: case or whitespace variants of a DFW
+    // slug are near misses and stay "other".
+    if (site === "dfwreplydesk" && typeof value === "string" && DFW_CAMPAIGNS.has(value)) return value;
     // Dated social posts ("post-2026-11-25"): a real calendar date only, so the
     // value carries no free text. Lets each LinkedIn/X post be counted on its own.
     const post = /^post-(\d{4})-(\d{2})-(\d{2})$/.exec(v);
