@@ -22,4 +22,4 @@ jobs:
       - name: Links, dashes, banned terms, JSON-LD, og image, data-event
         run: node tests/site_checks.mjs
       - name: HTML validation
-        run: npx --yes html-validate@11.29.0 index.html board/index.html
+        run: npx --yes html-validate@11.29.0 index.html board/index.html 404.html

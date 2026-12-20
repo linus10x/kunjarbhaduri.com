@@ -11,9 +11,9 @@ Kunjar Bhaduri. Dallas, Texas.
 
 I build and run software and local businesses in Dallas: AI governance tools, after-hours call answering for home service shops, and cash home buying.
 
-What I run: Autonomy Ladder (https://autonomy-ladder.io/), a free A0 to A4 self-score for how much authority AI agents have. DFW Phone Desk (https://dfwreplydesk.com/), after-hours call answering and review replies for DFW home service shops. Ready Estates (https://readyestates.us/), cash home buying in Dallas-Fort Worth. Foreclosure Prevention Authority (https://foreclosurepreventionauthority.org/), plain-English help with DFW foreclosure sale notices. North Texas Capital Investments (https://northtexascapitalinvestments.com/), the Dallas company that owns and operates these businesses.
+What I run: Autonomy Ladder (https://autonomy-ladder.io/), a free A0 to A4 self-score for how much authority AI agents have. DFW Phone Desk (https://dfwreplydesk.com/), after-hours call answering and review replies for DFW home service shops. Ready Estates (https://readyestates.us/), cash home buying in Dallas-Fort Worth, the home buying business of Larchview Property Group LLC. Foreclosure Prevention Authority (https://foreclosurepreventionauthority.org/), plain-English help with DFW foreclosure sale notices. North Texas Capital Investments (https://northtexascapitalinvestments.com/), the Dallas holding company, which lists each business and where to find it.
 
-Newsletter: Material Stakes, published on Substack. Subscribe: https://kunjarbhaduri.substack.com/subscribe
+Newsletter: Material Stakes, on AI, cloud, security, markets and the decisions that follow. Published on Substack, each issue comes by email. Subscribe: https://kunjarbhaduri.substack.com/subscribe
 
 Latest: the Autonomy Ladder whitepaper (https://autonomy-ladder.io/whitepaper) and the Foreclosure Prevention Authority January 5 sale guide (https://foreclosurepreventionauthority.org/dfw-foreclosure-sale-january-2027/).
 
@@ -24,7 +24,7 @@ What do you build and run? Autonomy Ladder, DFW Phone Desk, Ready Estates, Forec
 
 Where are you based? I'm based in Dallas.
 
-How do I get in touch? Book 15 minutes on Calendly, message me on LinkedIn, or use the form on the home page. I am also open to board roles. LinkedIn: https://www.linkedin.com/in/kunjarbhaduri/
+How do I get in touch? Book 30 minutes on Calendly, message me on LinkedIn, or use the form on the home page. I am also open to board roles. LinkedIn: https://www.linkedin.com/in/kunjarbhaduri/
 
 Booking: https://calendly.com/kunjarbhaduri/intro
 Email: kunjar@northtexascapitalinvestments.com
@@ -41,7 +41,7 @@ AI governance and AI agent oversight. How much authority an AI system gets, who 
 
 Cloud and security risk. What a vendor or platform commitment would cost to leave, who owns the data, and which security requirements come with it. I write about these questions in Material Stakes, my newsletter on AI, cloud, security, markets and deals.
 
-Deals and operating oversight. The operating decisions that follow a deal, and what a board, CEO and private equity sponsor should agree on. I run North Texas Capital Investments, the Dallas holding company that operates Ready Estates, DFW Phone Desk and Autonomy Ladder.
+Deals and operating oversight. The operating decisions that follow a deal, and what a board, CEO and private equity sponsor should agree on. I run North Texas Capital Investments, the Dallas holding company that operates DFW Phone Desk and Autonomy Ladder. Ready Estates is the home buying business of Larchview Property Group LLC.
 
 Leadership transitions. Defining the transition a company needs before the board starts a search for the person to lead it.
 

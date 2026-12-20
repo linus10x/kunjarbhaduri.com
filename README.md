@@ -14,6 +14,10 @@ Static site served by Cloudflare Pages.
 
 /work-with-me/ was removed. The root _redirects file sends /work-with-me, /work-with-me/ and anything under it to /#contact with a 301.
 
+## Not found page
+
+404.html must stay at the root. Without it, Cloudflare Pages serves index.html with a 200 for every unknown path (a soft 404). Do not add a /* rule to _redirects. tests/site_checks.mjs fails if either happens.
+
 ## Home page doors and checks
 
 site.config.json lists the doors, the Latest items and the profile links. Run "python3 tools/build_site.py" to write them into the generated regions of index.html (doors, latest, and two JSON-LD blocks). A door with "enabled": false, such as Material Stakes, stays out of the page until it is switched on. The Substack feed hook is off by default and only runs at build time.

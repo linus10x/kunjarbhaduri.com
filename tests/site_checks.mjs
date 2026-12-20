@@ -3,7 +3,7 @@
 //   node tests/site_checks.mjs            all checks, including live external links
 //   node tests/site_checks.mjs --offline  skip the external link requests
 // Checks: links (2xx/3xx), no em or en dashes, banned terms, JSON-LD, og image,
-// door and CTA data-event names. HTML validation runs separately (html-validate).
+// door and CTA data-event names, real 404 page. HTML validation runs separately (html-validate).
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -218,6 +218,14 @@ const doorEvents = door.anchors.filter((a) => (a.class || "").split(/\s+/).inclu
 for (const d of enabled) if (!doorEvents.includes(d.event)) fail("door missing on page: " + d.event);
 if (doorEvents.length !== enabled.length) fail("page has " + doorEvents.length + " doors, config enables " + enabled.length);
 for (const d of cfg.doors.filter((x) => !x.enabled)) if (door.html.includes(d.url)) fail("disabled door is live on the page: " + d.url);
+
+// 7. Real 404. Without a root 404.html, Cloudflare Pages serves index.html with 200 for unknown paths.
+if (!existsSync(join(ROOT, "404.html"))) fail("404.html missing: unknown paths would return the home page with 200");
+else if (!/<meta name="robots" content="noindex">/.test(read("404.html"))) fail("404.html: missing noindex");
+for (const line of read("_redirects").split("\n")) {
+  const [from, , code] = line.trim().split(/\s+/);
+  if (from === "/*" && code === "200") fail("_redirects: '/* ... 200' turns every unknown path into a soft 404");
+}
 
 for (const w of warnings) console.log("warning: " + w);
 if (errors.length) {
