@@ -15,13 +15,13 @@ The site has two pages: the home page and the board roles page.
 
 - Autonomy Ladder: https://autonomy-ladder.io/ (free A0 to A4 self-score for AI agent controls)
 - DFW Phone Desk: https://dfwreplydesk.com/ (after-hours call answering and review replies for DFW home service shops)
-- Ready Estates: https://readyestates.us/ (cash home buying in Dallas-Fort Worth)
+- Ready Estates: https://readyestates.us/ (cash home buying in Dallas-Fort Worth, the home buying business of Larchview Property Group LLC)
 - Foreclosure Prevention Authority: https://foreclosurepreventionauthority.org/ (plain-English help with DFW foreclosure sale notices)
-- North Texas Capital Investments: https://northtexascapitalinvestments.com/ (the Dallas company that owns and operates these businesses)
+- North Texas Capital Investments: https://northtexascapitalinvestments.com/ (the Dallas holding company, which lists each business and where to find it)
 
 ## Writing
 
-- [Material Stakes](https://kunjarbhaduri.substack.com/): Kunjar Bhaduri's newsletter on Substack.
+- [Material Stakes](https://kunjarbhaduri.substack.com/): Kunjar Bhaduri's newsletter on AI, cloud, security, markets and the decisions that follow, published on Substack.
 - Subscribe: https://kunjarbhaduri.substack.com/subscribe
 
 ## Contact

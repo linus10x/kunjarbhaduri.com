@@ -30,7 +30,7 @@
       "enabled": true,
       "name": "Ready Estates",
       "url": "https://readyestates.us/",
-      "purpose": "Buys houses in Dallas-Fort Worth for cash, as is, straight from the owner. No repairs and no agent commissions.",
+      "purpose": "Buys houses in Dallas-Fort Worth for cash, as is, straight from the owner. No repairs and no agent commissions. The home buying business of Larchview Property Group LLC.",
       "event": "door_ready_estates",
       "tag": "Cash sales of DFW houses"
     },
@@ -48,9 +48,9 @@
       "enabled": true,
       "name": "North Texas Capital Investments",
       "url": "https://northtexascapitalinvestments.com/",
-      "purpose": "The Dallas holding company that operates Ready Estates, DFW Phone Desk and Autonomy Ladder, and lists each business and where to find it.",
+      "purpose": "The Dallas holding company that operates DFW Phone Desk and Autonomy Ladder, and lists each business and where to find it.",
       "event": "door_ntci",
-      "tag": "The company behind them"
+      "tag": "Holding company"
     },
     {
       "id": "material_stakes",
