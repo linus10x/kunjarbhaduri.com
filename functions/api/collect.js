@@ -34,6 +34,7 @@ const SITE_IDS = new Set([
   "ntci",
   "autonomy",
   "keptclose",
+  "fpa",
 ]);
 
 const ALLOWED_ORIGINS = new Set([
@@ -49,7 +50,8 @@ const ALLOWED_ORIGINS = new Set([
   "https://www.autonomy-ladder.io",
   "https://keptcloseportraits.com",
   "https://www.keptcloseportraits.com",
-  // Standalone since the 2026-11-18 cutover; its pages post site "readyestates".
+  // Standalone since the 2026-11-18 cutover; its pages post site "fpa" (pages
+  // cached from before readyestates PR 108 still post "readyestates").
   "https://foreclosurepreventionauthority.org",
   "https://www.foreclosurepreventionauthority.org",
 ]);
