@@ -64,10 +64,12 @@ await t("foreign origin rejected", async () => {
 });
 await t("foreclosurepreventionauthority.org origin accepted", async () => {
   for (const o of ["https://foreclosurepreventionauthority.org", "https://www.foreclosurepreventionauthority.org"]) {
-    const res = await onRequestPost({ request: post({ site: "readyestates", event: "page_view", page: "/" }, o), env: { ANALYTICS: kv() } });
-    assert.equal(res.status, 204);
-    assert.equal(res.headers.get("x-collect-status"), "stored");
-    assert.equal(res.headers.get("access-control-allow-origin"), o);
+    for (const site of ["fpa", "readyestates"]) {
+      const res = await onRequestPost({ request: post({ site, event: "page_view", page: "/" }, o), env: { ANALYTICS: kv() } });
+      assert.equal(res.status, 204);
+      assert.equal(res.headers.get("x-collect-status"), "stored");
+      assert.equal(res.headers.get("access-control-allow-origin"), o);
+    }
   }
 });
 await t("health round trip", async () => {
