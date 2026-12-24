@@ -176,6 +176,7 @@ const SOURCES = new Set([
   "google", "bing", "linkedin", "facebook", "instagram", "pinterest", "nextdoor",
   "youtube", "x", "reddit", "github", "pypi", "newsletter", "chatgpt", "perplexity",
   "gbp", "email", "referral",
+  "duckduckgo", "sourceforge", "slashdot", "g2", "capterra", "softwareadvice", "getapp",
 ]);
 const MEDIUMS = new Set(["door", "email", "social", "referral", "organic", "profile", "video", "newsletter", "community"]);
 const CAMPAIGN_CHANNELS = new Set(["guide", "email", "gbp", "referral", "bigdog", "social", "card"]);
@@ -184,12 +185,12 @@ const CAMPAIGN_COUNTIES = new Set(["dallas", "tarrant", "collin", "denton", "roc
 const DFW_CAMPAIGNS = new Set([
   "answering-service-cost", "birdeye-vs-reply-desk", "dallas-unanswered-reviews-audit", "demo",
   "desks-sprint", "desks-trial-14d", "estimate-desk", "hire-desk", "home-hero-trial-14d", "home-sprint", "home-trial-14d",
-  "hvac-after-hours", "invoice-desk", "one-star-review-cost", "phone-desk", "phone-desk-reply-addon",
+  "hvac-after-hours", "invoice-desk", "jobber-ai-receptionist-cost", "missed-call-forwarding-codes", "one-star-review-cost", "phone-desk", "phone-desk-reply-addon",
   "phone-desk-sticky", "phone-desk-trial", "phone-desk-trial-14d", "plumber-after-hours", "post-desk",
   "pricing", "pricing-estimate", "pricing-hire", "pricing-invoice", "pricing-phone", "pricing-post",
   "pricing-reply", "pricing-reply-addon", "pricing-review-ask", "pricing-sprint", "pricing-trial-14d",
   "reply-desk", "review-ask-desk", "review-reply-sprint", "review-reply-sticky", "ruby-vs-flat-rate",
-  "start", "start-thanks", "territories",
+  "smith-ai-pricing", "start", "start-thanks", "start-thanks-sprint", "territories",
 ]);
 
 export function vocab(value, kind, site) {
