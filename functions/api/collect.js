@@ -185,7 +185,7 @@ const CAMPAIGN_COUNTIES = new Set(["dallas", "tarrant", "collin", "denton", "roc
 const DFW_CAMPAIGNS = new Set([
   "answering-service-cost", "birdeye-vs-reply-desk", "dallas-unanswered-reviews-audit", "demo",
   "desks-sprint", "desks-trial-14d", "estimate-desk", "hire-desk", "home-hero-trial-14d", "home-sprint", "home-trial-14d",
-  "hvac-after-hours", "hvac-answering-service", "invoice-desk", "jobber-ai-receptionist-cost", "missed-call-forwarding-codes", "one-star-review-cost", "phone-desk", "phone-desk-reply-addon",
+  "hvac-after-hours", "hvac-answering-service", "hvac-review-responses", "invoice-desk", "jobber-ai-receptionist-cost", "missed-call-forwarding-codes", "one-star-review-cost", "phone-desk", "phone-desk-reply-addon",
   "phone-desk-sticky", "phone-desk-trial", "phone-desk-trial-14d", "plumber-after-hours", "post-desk",
   "pricing", "pricing-estimate", "pricing-hire", "pricing-invoice", "pricing-phone", "pricing-post",
   "pricing-reply", "pricing-reply-addon", "pricing-review-ask", "pricing-sprint", "pricing-trial-14d",

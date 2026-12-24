@@ -106,14 +106,14 @@ await t("utm and door values are a finite vocabulary", () => {
   assert.equal(vocab("", "source"), "");
 });
 const DFW = ("answering-service-cost birdeye-vs-reply-desk dallas-unanswered-reviews-audit demo desks-sprint desks-trial-14d " +
-  "estimate-desk hire-desk home-hero-trial-14d home-sprint home-trial-14d hvac-after-hours hvac-answering-service invoice-desk jobber-ai-receptionist-cost missed-call-forwarding-codes one-star-review-cost phone-desk " +
+  "estimate-desk hire-desk home-hero-trial-14d home-sprint home-trial-14d hvac-after-hours hvac-answering-service hvac-review-responses invoice-desk jobber-ai-receptionist-cost missed-call-forwarding-codes one-star-review-cost phone-desk " +
   "phone-desk-reply-addon phone-desk-sticky phone-desk-trial phone-desk-trial-14d plumber-after-hours post-desk pricing " +
   "pricing-estimate pricing-hire pricing-invoice pricing-phone pricing-post pricing-reply pricing-reply-addon " +
   "pricing-review-ask pricing-sprint pricing-trial-14d reply-desk review-ask-desk review-reply-sprint review-reply-sticky " +
   "ruby-vs-flat-rate smith-ai-pricing start start-thanks start-thanks-sprint territories").split(" ");
 const campaignOf = (site, utm_campaign) => minimizeRecord({ site, event: "page_view", page: "/", utm_campaign }).utm_campaign;
 await t("dfwreplydesk campaigns kept for dfwreplydesk", () => {
-  assert.equal(DFW.length, 45);
+  assert.equal(DFW.length, 46);
   for (const c of DFW) assert.equal(campaignOf("dfwreplydesk", c), c);
 });
 await t("dfwreplydesk campaigns are other for other sites", () => {
