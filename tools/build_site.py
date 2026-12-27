@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the generated regions of index.html from site.config.json.
+"""Render the generated regions of index.html, and .well-known/agent.json, from site.config.json.
 
 Regions are wrapped in <!-- build:NAME --> ... <!-- /build:NAME -->:
   doors      the door buttons (enabled doors only)
@@ -7,8 +7,11 @@ Regions are wrapped in <!-- build:NAME --> ... <!-- /build:NAME -->:
   ld-person  Person JSON-LD, sameAs = profiles + enabled door URLs
   ld-doors   ItemList of WebSite entries for the enabled doors
 
-  python3 tools/build_site.py          rewrite index.html
-  python3 tools/build_site.py --check  exit 1 if index.html is stale
+.well-known/agent.json is the site's own description for AI agents. It has the shape the other
+sites use (linus10x/readyestates, tools/seo_aeo.py) and takes each entry's text from its door.
+
+  python3 tools/build_site.py          rewrite both files
+  python3 tools/build_site.py --check  exit 1 if either file is stale
 
 No network access unless latest.substack_rss.enabled is true, and then only at build time.
 """
@@ -17,6 +20,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 EVENT_RX = re.compile(r"^[a-z0-9_]{1,48}$")
@@ -118,6 +122,27 @@ def render_itemlist(cfg):
     })
 
 
+def render_agent(cfg):
+    """The text of .well-known/agent.json. No catalogUrl: this site sells nothing itself."""
+    agent = cfg["agent"]
+    doors = {d["id"]: d for d in enabled_doors(cfg)}
+    skills = [{
+        "id": d["id"].replace("_", "-"),
+        "name": d["name"],
+        "description": "%s See %s" % (d["purpose"], d["url"]),
+        "tags": d["agent_tags"],
+    } for d in (doors[i] for i in agent["doors"] if i in doors)]
+    return json.dumps({
+        "domain": urlparse(cfg["site"]).hostname,
+        "name": "Kunjar Bhaduri",
+        "description": agent["description"],
+        "note": "This is the site's own description, not an A2A agent-card.json. This site does not run an A2A service.",
+        "website": cfg["site"],
+        "documentation": cfg["site"] + "llms.txt",
+        "skills": skills + [agent["contact"]],
+    }, indent=2, ensure_ascii=True) + "\n"
+
+
 RENDERERS = {
     "doors": render_doors,
     "latest": render_latest,
@@ -138,21 +163,21 @@ def render(text, cfg):
 
 def main(argv):
     cfg = json.loads((ROOT / "site.config.json").read_text())
-    path = ROOT / "index.html"
-    current = path.read_text()
-    new = render(current, cfg)
-    if "--check" in argv:
-        if new != current:
-            print("index.html is stale. Run: python3 tools/build_site.py")
-            return 1
-        print("index.html matches site.config.json")
-        return 0
-    if new != current:
-        path.write_text(new)
-        print("index.html updated")
-    else:
-        print("index.html already current")
-    return 0
+    page = ROOT / "index.html"
+    files = {page: render(page.read_text(), cfg), ROOT / ".well-known" / "agent.json": render_agent(cfg)}
+    stale = 0
+    for path, new in files.items():
+        name = path.relative_to(ROOT).as_posix()
+        if path.is_file() and path.read_text() == new:
+            print(name + (" matches site.config.json" if "--check" in argv else " already current"))
+        elif "--check" in argv:
+            print(name + " is stale. Run: python3 tools/build_site.py")
+            stale = 1
+        else:
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(new)
+            print(name + " updated")
+    return stale
 
 
 if __name__ == "__main__":

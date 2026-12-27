@@ -6,6 +6,24 @@
     "https://www.linkedin.com/in/kunjarbhaduri/",
     "https://kunjarbhaduri.substack.com/"
   ],
+  "agent": {
+    "_note": "Rendered to .well-known/agent.json by tools/build_site.py. doors lists door ids; each uses the purpose and url of that door below. A door that is not listed, or not enabled, stays out of the file.",
+    "description": "Kunjar Bhaduri builds and runs software and local businesses in Dallas, Texas.",
+    "doors": [
+      "dfw_phone_desk",
+      "ready_estates",
+      "fpa"
+    ],
+    "contact": {
+      "id": "contact",
+      "name": "Get in touch",
+      "description": "Book 30 minutes at https://calendly.com/kunjarbhaduri/intro or use the form at https://kunjarbhaduri.com/#contact.",
+      "tags": [
+        "contact",
+        "dallas"
+      ]
+    }
+  },
   "doors": [
     {
       "id": "autonomy_ladder",
@@ -23,7 +41,8 @@
       "url": "https://dfwreplydesk.com/",
       "purpose": "Answers after-hours calls for DFW home service shops and puts urgent messages first in line when the shop checks messages. The desk does not call or page anyone. Also drafts Google review replies.",
       "event": "door_dfw_phone_desk",
-      "tag": "After-hours call answering"
+      "tag": "After-hours call answering",
+      "agent_tags": ["after-hours calls", "google reviews", "dallas", "dfw"]
     },
     {
       "id": "ready_estates",
@@ -32,7 +51,8 @@
       "url": "https://readyestates.us/",
       "purpose": "Buys houses in Dallas-Fort Worth for cash, as is, straight from the owner. No repairs and no agent commissions. The home buying business of Larchview Property Group LLC.",
       "event": "door_ready_estates",
-      "tag": "Cash sales of DFW houses"
+      "tag": "Cash sales of DFW houses",
+      "agent_tags": ["cash offer", "sell house", "dallas", "dfw"]
     },
     {
       "id": "fpa",
@@ -41,7 +61,8 @@
       "url": "https://foreclosurepreventionauthority.org/",
       "purpose": "Free plain-English information for DFW homeowners who got a foreclosure sale notice. A private business, not a government agency. It cannot stop or delay a sale.",
       "event": "door_fpa",
-      "tag": "Foreclosure notice help"
+      "tag": "Foreclosure notice help",
+      "agent_tags": ["foreclosure notice", "dallas", "dfw"]
     },
     {
       "id": "ntci",

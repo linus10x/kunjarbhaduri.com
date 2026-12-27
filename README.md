@@ -20,7 +20,7 @@ Static site served by Cloudflare Pages.
 
 ## Home page doors and checks
 
-site.config.json lists the doors, the Latest items and the profile links. Run "python3 tools/build_site.py" to write them into the generated regions of index.html (doors, latest, and two JSON-LD blocks). A door with "enabled": false, such as Material Stakes, stays out of the page until it is switched on. The Substack feed hook is off by default and only runs at build time.
+site.config.json lists the doors, the Latest items and the profile links. Run "python3 tools/build_site.py" to write them into the generated regions of index.html (doors, latest, and two JSON-LD blocks). It also writes .well-known/agent.json, the site's own description for AI agents: "agent" in the config picks which doors it lists, and each entry reuses that door's own text. A door with "enabled": false, such as Material Stakes, stays out of the page until it is switched on. The Substack feed hook is off by default and only runs at build time.
 
 "python3 tools/build_og.py" rebuilds og.svg and og.png (1200x630) from the same config.
 

@@ -227,6 +227,27 @@ for (const line of read("_redirects").split("\n")) {
   if (from === "/*" && code === "200") fail("_redirects: '/* ... 200' turns every unknown path into a soft 404");
 }
 
+// 8. .well-known/agent.json: names this site, repeats only what the site already says, and links only to it, its doors and the booking page.
+const agentText = read(".well-known/agent.json");
+if (DASH.test(agentText)) fail("agent.json: em or en dash found");
+for (const term of BANNED) if (agentText.toLowerCase().includes(term)) fail("agent.json: banned term '" + term + "'");
+const agent = JSON.parse(agentText);
+const host = new URL(ORIGIN).hostname;
+if (agent.domain !== host || new URL(agent.website).hostname !== host) fail("agent.json does not name " + host);
+if (agent.documentation !== ORIGIN + "/llms.txt" || !read("llms.txt").includes(agent.description)) fail("agent.json: description or documentation differs from llms.txt");
+if (!read("llms.txt").includes(ORIGIN + "/.well-known/agent.json")) fail("llms.txt does not link agent.json");
+if (agent.catalogUrl && !localFile(new URL(agent.catalogUrl).pathname)) fail("agent.json names a catalog this site does not have");
+const listed = cfg.agent.doors.map((id) => enabled.find((d) => d.id === id));
+if (listed.some((d) => !d)) fail("agent.json: agent.doors names a door that is missing or not enabled");
+for (const s of agent.skills) {
+  if (!s.id || !s.name || !s.description || !(s.tags || []).length) fail("agent.json: incomplete entry " + s.id);
+  for (const m of s.description.matchAll(/https:\/\/[^\s]+/g)) {
+    const u = m[0].replace(/[.,]$/, "");
+    if (!enabled.some((d) => d.url === u) && !door.html.includes('href="' + u + '"') && u !== ORIGIN + "/#contact") fail("agent.json: link is not on the home page: " + u);
+  }
+}
+for (const d of listed.filter(Boolean)) if (!agent.skills.some((s) => s.name === d.name && s.description.startsWith(d.purpose))) fail("agent.json: entry differs from the door on the page: " + d.id);
+
 for (const w of warnings) console.log("warning: " + w);
 if (errors.length) {
   console.log(errors.join("\n"));
