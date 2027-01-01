@@ -1,0 +1,6 @@
+<!-- Sitemap entry for the new guide. Merge into the site sitemap using the
+     existing sitemap convention once the target repo structure is inspected.
+     Integration inspection pending: see README.md in this staged package. -->
+<url>
+  <loc>https://kunjarbhaduri.com/guides/finding-and-documenting-a-repetitive-process/</loc>
+</url>
