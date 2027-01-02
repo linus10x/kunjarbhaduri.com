@@ -5,23 +5,31 @@
      contact form submit -> generate_lead
      booking link click (Calendly) -> book_click
      door link click to a business site -> door_click
-   Only the event name, page path and campaign tags go to GA4, never anything typed. */
+   Only the event name, page path and campaign tags go to GA4, never anything typed.
+   The page address sent to GA4 drops every query parameter except the utm tags. */
 (function () {
   "use strict";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
-  var r = document.referrer || "";
-  try { if (r && new URL(r).origin === location.origin) r = location.origin + "/"; } catch (e) { r = ""; }
-  gtag("js", new Date());
-  gtag("config", "G-DSEFFP2HEY", { page_referrer: r, allow_google_signals: false, allow_ad_personalization_signals: false });
-
   var q;
-  try { q = new URLSearchParams(location.search); } catch (e) { q = { get: function () { return ""; } }; }
+  try { q = new URLSearchParams(location.search); } catch (e) { q = new URLSearchParams(""); }
+  var UTM = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
   function tag(n) {
     var v = (q.get(n) || "").slice(0, 64);
-    return v && /^[A-Za-z0-9._:+ -]*$/.test(v) ? v : undefined;
+    return v && /^[A-Za-z0-9._:+-]*$/.test(v) ? v : undefined;
   }
+  // The page address sent to GA4 keeps only the path and well formed utm tags,
+  // so the lead id on /?lead=<id> after a form submit never reaches Google.
+  var clean = [];
+  UTM.forEach(function (n) { var v = tag(n); if (v) clean.push(n + "=" + encodeURIComponent(v)); });
+  var pageLocation = location.origin + location.pathname + (clean.length ? "?" + clean.join("&") : "");
+  // Referrers are reduced to their origin, so no referring path or query reaches Google.
+  var r = document.referrer || "";
+  try { r = r ? new URL(r).origin + "/" : ""; } catch (e) { r = ""; }
+  gtag("js", new Date());
+  gtag("config", "G-DSEFFP2HEY", { page_location: pageLocation, page_referrer: r,
+    allow_google_signals: false, allow_ad_personalization_signals: false });
   function send(name, extra) {
     try {
       var p = { page_path: location.pathname, utm_source: tag("utm_source"), utm_medium: tag("utm_medium"),
