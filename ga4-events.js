@@ -27,6 +27,8 @@
   // Referrers are reduced to their origin, so no referring path or query reaches Google.
   var r = document.referrer || "";
   try { r = r ? new URL(r).origin + "/" : ""; } catch (e) { r = ""; }
+  // Set before js and config: GA4 reads page_location and page_referrer from the set command.
+  gtag("set", { page_location: pageLocation, page_referrer: r });
   gtag("js", new Date());
   gtag("config", "G-DSEFFP2HEY", { page_location: pageLocation, page_referrer: r,
     allow_google_signals: false, allow_ad_personalization_signals: false });
