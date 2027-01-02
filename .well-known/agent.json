@@ -1,0 +1,51 @@
+{
+  "domain": "kunjarbhaduri.com",
+  "name": "Kunjar Bhaduri",
+  "description": "Kunjar Bhaduri builds and runs software and local businesses in Dallas, Texas.",
+  "note": "This is the site's own description, not an A2A agent-card.json. This site does not run an A2A service.",
+  "website": "https://kunjarbhaduri.com/",
+  "documentation": "https://kunjarbhaduri.com/llms.txt",
+  "skills": [
+    {
+      "id": "dfw-phone-desk",
+      "name": "DFW Phone Desk",
+      "description": "Answers after-hours calls for DFW home service shops and puts urgent messages first in line when the shop checks messages. The desk does not call or page anyone. Also drafts Google review replies. See https://dfwreplydesk.com/",
+      "tags": [
+        "after-hours calls",
+        "google reviews",
+        "dallas",
+        "dfw"
+      ]
+    },
+    {
+      "id": "ready-estates",
+      "name": "Ready Estates",
+      "description": "Buys houses in Dallas-Fort Worth for cash, as is, straight from the owner. No repairs and no agent commissions. The home buying business of Larchview Property Group LLC. See https://readyestates.us/",
+      "tags": [
+        "cash offer",
+        "sell house",
+        "dallas",
+        "dfw"
+      ]
+    },
+    {
+      "id": "fpa",
+      "name": "Foreclosure Prevention Authority",
+      "description": "Free plain-English information for DFW homeowners who got a foreclosure sale notice. A private business, not a government agency. It cannot stop or delay a sale. See https://foreclosurepreventionauthority.org/",
+      "tags": [
+        "foreclosure notice",
+        "dallas",
+        "dfw"
+      ]
+    },
+    {
+      "id": "contact",
+      "name": "Get in touch",
+      "description": "Book 30 minutes at https://calendly.com/kunjarbhaduri/intro or use the form at https://kunjarbhaduri.com/#contact.",
+      "tags": [
+        "contact",
+        "dallas"
+      ]
+    }
+  ]
+}
