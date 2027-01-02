@@ -1,0 +1,5 @@
+# Discovery entry for the new guide. Append to the site discovery file
+# (for example llms.txt) using the existing convention once the target repo
+# structure is inspected. Integration inspection pending: see README.md.
+
+- [Finding and Documenting a Repetitive Process in a Small Business](https://kunjarbhaduri.com/guides/finding-and-documenting-a-repetitive-process/): A practical guide to spotting a repetitive small-business process, measuring it, writing it down, and keeping year-end contractor records in order.
